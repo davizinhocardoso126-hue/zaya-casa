@@ -1,0 +1,12 @@
+{
+  "name": "zaya-casa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZAYA smart home interface with secure server-side OpenAI chat",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

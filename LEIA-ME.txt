@@ -21,6 +21,8 @@ podem levar algum tempo.
 IMPORTANTE:
 - Busca de dispositivos, configuração Wi-Fi, controles e rotinas são demonstrações locais.
 - Não há conexão real com robô, rede Wi-Fi, TVs, SmartThings ou outros serviços.
+- O servidor inclui o chat real da ZAYA, mas o segredo OPENAI_API_KEY não deve ser
+  incluído neste repositório. Configure a variável no ambiente da hospedagem.
 - Integrações reais precisam de backend, central/firmware, credenciais oficiais e testes
   por fabricante/modelo.
 - Não coloque senhas ou chaves secretas de API no HTML público.
