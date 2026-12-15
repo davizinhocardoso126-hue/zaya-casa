@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAYA Casa | Sua casa, conectada</title>
+<meta name="description" content="Configure seu dispositivo ZAYA, conecte aparelhos inteligentes e crie rotinas para sua casa.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#080d18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZAYA Casa | Sua casa, conectada">
+<meta property="og:description" content="Um só lugar para seus dispositivos inteligentes e rotinas.">
+<meta property="og:url" content="https://zaya.com.br/">
+<link rel="canonical" href="https://zaya.com.br/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2a;--panel2:#0c1523;--line:#22334b;--blue:#52c9ee;--violet:#a88bff;--text:#edf5ff;--muted:#91a4bc;--green:#65dfb2;--warning:#f2c46d;--shadow:0 18px 50px #0003}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% -15%,#122b49 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;padding:24px 17px;background:#09111eeF;border-right:1px solid #ffffff0d;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:0 9px 28px;font-size:19px;font-weight:800;letter-spacing:.7px}
+.logo-crop{position:relative;width:42px;height:42px;overflow:hidden;border:1px solid #45d9ff55;border-radius:14px;background:#091426;box-shadow:0 0 25px #23b9f533;flex:none}
+.logo-crop img{position:absolute;width:112px;height:63px;max-width:none;left:50%;top:50%;transform:translate(-50%,-50%)}
+.brand small{display:block;color:#86a0bd;font-size:10px;font-weight:600;letter-spacing:1.6px}
+.nav-label{padding:10px 12px;color:#62758e;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.nav{display:grid;gap:5px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:#9eb0c7;text-align:left;transition:.18s}
+.nav button:hover,.nav button.active{border-color:#47c8ed24;background:#142339;color:#eef8ff}
+.nav button.active{box-shadow:inset 2px 0 #53d7ed}
+.nav-icon{width:21px;text-align:center;font-size:17px}
+.side-bottom{margin-top:auto}
+.connection{padding:14px;border:1px solid #243952;border-radius:14px;background:linear-gradient(145deg,#102235,#0c1726)}
+.connection-title{display:flex;align-items:center;gap:9px;font-weight:700;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #65dfb288}
+.connection p{margin:7px 0 0;color:var(--muted);font-size:12px}
+.side-note{margin:14px 7px 0;color:#586b83;font-size:11px}
+.workspace{margin-left:250px;min-height:100vh}
+.topbar{height:76px;padding:0 clamp(22px,4vw,56px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0d;background:#080e19b8;backdrop-filter:blur(16px);position:sticky;top:0;z-index:3}
+.crumb{color:#8194aa;font-size:13px}.crumb strong{color:#eaf4ff;font-weight:600}
+.top-actions{display:flex;align-items:center;gap:12px}
+.demo-pill{border:1px solid #735b2a;background:#342b19;color:#f2ce83;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700}
+.avatar{width:36px;height:36px;display:grid;place-items:center;border:1px solid #34516a;border-radius:50%;background:#172a40;color:#b8d7f0;font-weight:800}
+.content{width:min(1160px,100%);margin:0 auto;padding:36px clamp(22px,4vw,56px) 60px}
+.page{display:none;animation:fadein .24s ease}.page.active{display:block}
+@keyframes fadein{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.eyebrow{display:flex;align-items:center;gap:8px;color:#71dafa;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{margin:7px 0 7px;font-size:clamp(27px,4vw,38px);line-height:1.15;letter-spacing:-1.3px}
+.subhead{margin:0;color:var(--muted);font-size:14px}
+.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid #344964;border-radius:11px;background:#15243a;color:#eaf6ff;font-size:13px;font-weight:700;transition:.18s}
+.btn:hover{border-color:#54c9e8;background:#1a304a;transform:translateY(-1px)}
+.btn.primary{border:0;background:linear-gradient(100deg,#43c8ea,#8d9aff);color:#07121d;box-shadow:0 6px 24px #48c8e733}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+.btn.small{min-height:34px;padding:0 12px;font-size:12px}
+.grid{display:grid;gap:16px}
+.overview{grid-template-columns:1.55fr 1fr 1fr;margin:23px 0 30px}
+.card{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#111d2e,#0d1725);box-shadow:var(--shadow)}
+.welcome-card{position:relative;overflow:hidden;padding:23px 25px;min-height:172px}
+.welcome-card:after{content:"";position:absolute;width:230px;height:230px;right:-60px;top:-105px;border-radius:50%;background:radial-gradient(circle,#36c9ed28,transparent 68%)}
+.welcome-card h2{max-width:380px;margin:0 0 7px;font-size:21px;letter-spacing:-.4px}
+.welcome-card p{max-width:380px;color:var(--muted);font-size:13px;margin:0 0 18px}
+.welcome-card .btn{position:relative;z-index:1}
+.stat-card{padding:21px;min-height:172px}
+.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
+.stat-icon{display:grid;place-items:center;width:34px;height:34px;border:1px solid #33546d;border-radius:11px;background:#152b3f;color:#78ddf0;font-size:16px}
+.stat-value{margin-top:20px;font-size:31px;font-weight:750;line-height:1}
+.stat-foot{margin-top:9px;color:#7389a2;font-size:12px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px}
+.section-head h2{margin:0;font-size:17px;letter-spacing:-.3px}
+.text-link{color:#7edcf4;font-size:12px;font-weight:700}
+.device-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.device-card{padding:17px}
+.device-card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.device-symbol{display:grid;place-items:center;width:43px;height:43px;border:1px solid #344a67;border-radius:14px;background:#17283d;font-size:21px}
+.status{display:inline-flex;align-items:center;gap:6px;color:#8da2b9;font-size:11px}
+.status .dot{width:6px;height:6px}
+.status.off .dot{background:#607187;box-shadow:none}
+.device-card h3{margin:14px 0 2px;font-size:14px}
+.device-card p{margin:0;color:var(--muted);font-size:12px}
+.device-actions{display:flex;align-items:center;justify-content:space-between;margin-top:15px;padding-top:13px;border-top:1px solid #ffffff0c}
+.room-tag{color:#8297b0;font-size:11px}
+.toggle{position:relative;width:38px;height:22px;border:0;border-radius:99px;background:#314157;padding:3px;transition:.2s}
+.toggle:after{content:"";display:block;width:16px;height:16px;border-radius:50%;background:#b4c1d0;transition:.2s}
+.toggle[aria-checked="true"]{background:#30b7cb}.toggle[aria-checked="true"]:after{transform:translateX(16px);background:#fff}
+.lower-grid{grid-template-columns:1.2fr .8fr;margin-top:28px}
+.routine-card,.activity-card{padding:19px}
+.routine-row{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid #ffffff0c}
+.routine-row:last-child{border-bottom:0;padding-bottom:0}
+.routine-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#19263c;font-size:19px}
+.routine-row strong{display:block;font-size:13px}
+.routine-row span{color:var(--muted);font-size:11px}
+.routine-row .btn{margin-left:auto}
+.activity-item{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #ffffff0c}
+.activity-item:last-child{border:0}
+.activity-mark{color:#73d8ea;font-size:16px}
+.activity-item p{margin:0;font-size:12px}.activity-item small{color:#71849c}
+.panel-grid{grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);align-items:start}
+.panel{padding:22px}
+.panel h2{margin:0 0 5px;font-size:17px}
+.panel-intro{margin:0 0 20px;color:var(--muted);font-size:12px}
+.stepper{display:flex;align-items:center;margin:15px 0 23px}
+.step{display:flex;align-items:center;gap:8px;color:#6f8198;font-size:11px;font-weight:700;white-space:nowrap}
+.step span{display:grid;place-items:center;width:24px;height:24px;border:1px solid #34455d;border-radius:50%;background:#101a29}
+.step.current{color:#dcf6ff}.step.current span,.step.done span{border-color:#40c8dc;background:#1c5666;color:#e7fbff}
+.step-line{height:1px;flex:1;margin:0 9px;background:#304158}
+.field{display:grid;gap:7px;margin:0 0 15px}
+.field label{color:#c8d6e6;font-size:12px;font-weight:650}
+.field input,.field select{width:100%;height:43px;padding:0 12px;border:1px solid #30445e;border-radius:10px;outline:0;background:#0b1421;color:var(--text)}
+.field input:focus,.field select:focus{border-color:#43c7e2;box-shadow:0 0 0 3px #43c7e21c}
+.field input::placeholder{color:#63768d}
+.field-help{margin-top:-3px;color:#71849b;font-size:11px}
+.inline-field{display:flex;gap:9px}
+.inline-field .field{flex:1}
+.form-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:19px}
+.notice{display:flex;gap:10px;margin:17px 0 0;padding:12px;border:1px solid #263d55;border-radius:11px;background:#101d2b;color:#9db1c7;font-size:11px}
+.notice-icon{color:#6ed5ed}
+.step-result{display:none;margin:17px 0 0;padding:13px;border:1px solid #26664f;border-radius:11px;background:#10251f;color:#bcebd7;font-size:12px}
+.step-result.show{display:block}
+.side-panel{padding:21px}
+.side-panel h3{margin:0 0 5px;font-size:15px}
+.side-panel>p{margin:0 0 15px;color:var(--muted);font-size:12px}
+.connection-method{display:flex;gap:11px;padding:14px 0;border-top:1px solid #ffffff0c}
+.method-icon{width:35px;height:35px;display:grid;place-items:center;flex:none;border:1px solid #2e455e;border-radius:11px;background:#14253a}
+.connection-method strong{font-size:12px}
+.connection-method p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.demo-alert{padding:10px;border:1px solid #655333;border-radius:10px;background:#271f14;color:#e7cc90;font-size:11px}
+.device-tools{display:flex;gap:10px;align-items:center;margin-bottom:17px}
+.device-info{flex:1;min-width:190px}
+.searchbox{position:relative;flex:1}
+.searchbox input{width:100%;height:42px;padding:0 14px 0 38px;border:1px solid #2b3f58;border-radius:11px;outline:0;background:#0d1725;color:var(--text)}
+.searchbox input:focus{border-color:#46bfd9}
+.searchbox span{position:absolute;left:13px;top:9px;color:#7890aa}
+.filter-select{height:42px;padding:0 12px;border:1px solid #2b3f58;border-radius:11px;background:#0d1725;color:#cbd9e8}
+.scan-box{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 19px;margin-bottom:18px;border:1px solid #344665;border-radius:14px;background:linear-gradient(100deg,#14263a,#18213a)}
+.scan-box strong{font-size:13px}
+.scan-box p{margin:2px 0 0;color:var(--muted);font-size:11px}
+.scan-state{display:none;align-items:center;gap:9px;color:#9ee7f5;font-size:12px}
+.scan-state.show{display:flex}
+.spinner{width:15px;height:15px;border:2px solid #426078;border-top-color:#6de4f4;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.results-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 10px}
+.results-head h2{margin:0;font-size:16px}
+.results-head span{color:#72869d;font-size:11px}
+.discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.discover-card{display:flex;align-items:center;gap:12px;padding:15px}
+.discover-card .device-symbol{width:40px;height:40px;flex:none}
+.discover-info{min-width:0;flex:1}
+.discover-info strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.discover-info span{color:var(--muted);font-size:10px}
+.discover-card .btn{flex:none}
+.empty-state{grid-column:1/-1;padding:32px;text-align:center;color:var(--muted);font-size:13px}
+.routine-builder{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.routine-editor{padding:21px}
+.routine-editor h2{margin:0 0 4px;font-size:17px}
+.routine-editor>p{margin:0 0 19px;color:var(--muted);font-size:12px}
+.routine-sample{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #293d57;border-radius:12px;background:#101b2c;margin-bottom:10px}
+.routine-sample strong{display:block;font-size:13px}
+.routine-sample span{color:var(--muted);font-size:11px}
+.routine-sample .btn{margin-left:auto}
+.setting-card{padding:21px;margin-bottom:14px}
+.setting-card h2{margin:0 0 4px;font-size:16px}
+.setting-card>p{margin:0 0 17px;color:var(--muted);font-size:12px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0;border-top:1px solid #ffffff0c}
+.setting-row strong{display:block;font-size:12px}
+.setting-row span{color:var(--muted);font-size:11px}
+.setting-row input[type=range]{width:150px;accent-color:#58d4e9}
+.setting-row select{min-width:150px;padding:8px;border:1px solid #30445e;border-radius:8px;background:#0b1421;color:var(--text)}
+.toast{position:fixed;right:24px;bottom:24px;z-index:10;max-width:min(360px,calc(100vw - 32px));padding:13px 17px;border:1px solid #39859a;border-radius:12px;background:#102535;color:#ddf8ff;box-shadow:var(--shadow);font-size:13px;opacity:0;transform:translateY(10px);pointer-events:none;transition:.22s}
+.toast.show{opacity:1;transform:translateY(0)}
+footer{padding:20px 0 0;color:#5f728a;font-size:11px;text-align:center}
+@media(max-width:1050px){.overview{grid-template-columns:1fr 1fr}.welcome-card{grid-column:1/-1}.device-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.sidebar{width:70px;padding:18px 9px}.brand{justify-content:center;padding:0 0 25px}.brand>span,.nav-label,.nav button .nav-text,.connection,.side-note{display:none}.nav button{justify-content:center;padding:12px 5px}.nav-icon{font-size:19px}.workspace{margin-left:70px}.topbar{height:64px;padding:0 18px}.content{padding:27px 18px 46px}.panel-grid{grid-template-columns:1fr}.lower-grid{grid-template-columns:1fr}.routine-builder{grid-template-columns:1fr}}
+@media(max-width:520px){.page-heading{align-items:flex-start;flex-direction:column}.overview{grid-template-columns:1fr 1fr;gap:10px}.stat-card{padding:15px;min-height:145px}.stat-value{font-size:27px}.welcome-card{padding:19px;min-height:160px}.device-grid,.discover-grid{grid-template-columns:1fr}.device-tools{flex-wrap:wrap}.searchbox{flex-basis:100%}.filter-select{flex:1}.scan-box{align-items:flex-start;flex-direction:column}.step{font-size:0}.step span{font-size:11px}.step-line{margin:0 5px}.panel{padding:17px}.inline-field{flex-direction:column;gap:0}.top-actions{gap:7px}.demo-pill{font-size:10px;padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="sidebar" aria-label="Navegação principal">
+  <a class="brand" href="#" data-nav="dashboard" aria-label="ZAYA Casa, início">
+   <span class="logo-crop"><img src="assets/zaya-logo.jpeg" alt=""></span>
+   <span>ZAYA<small>CASA CONECTADA</small></span>
+  </a>
+  <div class="nav-label">Menu principal</div>
+  <nav class="nav">
+   <button class="active" data-nav="dashboard"><span class="nav-icon">⌂</span><span class="nav-text">Visão geral</span></button>
+   <button data-nav="devices"><span class="nav-icon">◈</span><span class="nav-text">Dispositivos</span></button>
+   <button data-nav="routines"><span class="nav-icon">◷</span><span class="nav-text">Rotinas</span></button>
+   <button data-nav="settings"><span class="nav-icon">⚙</span><span class="nav-text">Configurações</span></button>
+  </nav>
+  <div class="side-bottom">
+   <div class="connection"><div class="connection-title"><i class="dot"></i> Casa de demonstração</div><p>Central ZAYA · simulada</p></div>
+   <p class="side-note">Painel de demonstração · integração real requer uma central ZAYA.</p>
+  </div>
+ </aside>
+ <div class="workspace">
+  <header class="topbar">
+   <div class="crumb">Minha casa <span aria-hidden="true">/</span> <strong id="current-page">Visão geral</strong></div>
+   <div class="top-actions"><span class="demo-pill">MODO DEMONSTRAÇÃO</span><span class="avatar" aria-label="Perfil">Z</span></div>
+  </header>
+  <main class="content">
+   <section class="page active" id="page-dashboard" aria-labelledby="dashboard-title">
+    <div class="page-heading"><div><div class="eyebrow">✦ &nbsp;SEU LAR, DO SEU JEITO</div><h1 id="dashboard-title">Tudo conectado.</h1><p class="subhead">Acompanhe e controle sua casa em um só lugar.</p></div><button class="btn primary" data-nav="devices">＋ Adicionar dispositivo</button></div>
+    <div class="grid overview">
+     <article class="card welcome-card"><h2>Bem-vindo à sua casa inteligente</h2><p>Conecte seu primeiro aparelho e descubra como a ZAYA simplifica o seu dia.</p><button class="btn small" data-nav="devices">Configurar minha casa <span aria-hidden="true">→</span></button></article>
+     <article class="card stat-card"><div class="stat-top"><span>Dispositivos online</span><span class="stat-icon">◈</span></div><div class="stat-value" id="online-count">2</div><div class="stat-foot" id="device-count-note">em 3 aparelhos cadastrados</div></article>
+     <article class="card stat-card"><div class="stat-top"><span>Rotinas ativas</span><span class="stat-icon">◷</span></div><div class="stat-value">2</div><div class="stat-foot">Prontas para facilitar seu dia</div></article>
+    </div>
+    <div class="section-head"><h2>Seus dispositivos</h2><button class="text-link" data-nav="devices">Ver todos →</button></div>
+    <div class="grid device-grid" id="home-devices">
+     <article class="card device-card" data-name="Luz da sala" data-room="Sala"><div class="device-card-top"><span class="device-symbol">◉</span><span class="status"><i class="dot"></i>Ligada</span></div><h3>Luz da sala</h3><p>Lâmpada inteligente · Philips Hue</p><div class="device-actions"><span class="room-tag">Sala de estar</span><button class="toggle" role="switch" aria-checked="true" aria-label="Luz da sala"></button></div></article>
+     <article class="card device-card" data-name="Televisão" data-room="Sala"><div class="device-card-top"><span class="device-symbol">▣</span><span class="status"><i class="dot"></i>Online</span></div><h3>Televisão</h3><p>Samsung Smart TV · Sala</p><div class="device-actions"><span class="room-tag">Sala de estar</span><button class="toggle" role="switch" aria-checked="true" aria-label="Televisão"></button></div></article>
+     <article class="card device-card" data-name="Tomada do quarto" data-room="Quarto"><div class="device-card-top"><span class="device-symbol">⏻</span><span class="status off"><i class="dot"></i>Desligada</span></div><h3>Tomada do quarto</h3><p>Tomada inteligente · Positivo</p><div class="device-actions"><span class="room-tag">Quarto</span><button class="toggle" role="switch" aria-checked="false" aria-label="Tomada do quarto"></button></div></article>
+    </div>
+    <div class="grid lower-grid">
+     <section class="card routine-card"><div class="section-head"><h2>Suas rotinas</h2><button class="text-link" data-nav="routines">Gerenciar →</button></div>
+      <div class="routine-row"><span class="routine-icon">☀</span><div><strong>Bom dia</strong><span>Todos os dias · 07:00</span></div><button class="btn small routine-run">Executar</button></div>
+      <div class="routine-row"><span class="routine-icon">♬</span><div><strong>Hora do filme</strong><span>Luzes suaves · TV ligada</span></div><button class="btn small routine-run">Executar</button></div>
+     </section>
+     <section class="card activity-card"><div class="section-head"><h2>Atividade recente</h2></div>
+      <div class="activity-item"><span class="activity-mark">◉</span><p>Luz da sala foi ligada<small><br>Hoje, 08:42</small></p></div>
+      <div class="activity-item"><span class="activity-mark">◷</span><p>Rotina “Bom dia” executada<small><br>Hoje, 07:00</small></p></div>
+      <div class="activity-item"><span class="activity-mark">▣</span><p>Televisão conectada<small><br>Ontem, 19:25</small></p></div>
+     </section>
+    </div>
+   </section>
+
+   <section class="page" id="page-devices" aria-labelledby="devices-title">
+    <div class="page-heading"><div><div class="eyebrow">CASA INTELIGENTE</div><h1 id="devices-title">Dispositivos</h1><p class="subhead">Configure sua central ZAYA ou adicione aparelhos compatíveis.</p></div></div>
+    <div class="grid panel-grid">
+     <section class="card panel" aria-labelledby="setup-title">
+      <h2 id="setup-title">Configurar novo dispositivo ZAYA</h2>
+      <p class="panel-intro">Conecte sua central ZAYA à rede Wi-Fi e vincule-a à sua casa.</p>
+      <div class="stepper" aria-label="Etapas da configuração"><div class="step current" id="step-label-1"><span>1</span> Wi-Fi</div><i class="step-line"></i><div class="step" id="step-label-2"><span>2</span> Teste</div><i class="step-line"></i><div class="step" id="step-label-3"><span>3</span> Concluir</div></div>
+      <form id="wifi-form">
+       <div class="field"><label for="device-name">Nome da central</label><input id="device-name" name="deviceName" value="Minha ZAYA" maxlength="40" required><span class="field-help">Você pode alterar o nome depois.</span></div>
+       <div class="field"><label for="network">Rede Wi-Fi residencial</label><select id="network" name="network" required><option value="">Selecione uma rede simulada</option><option>Casa-5G</option><option>Casa-WiFi</option><option>Rede de demonstração</option></select><span class="field-help">Redes exibidas são exemplos; a página não procura redes reais.</span></div>
+       <div class="field"><label for="wifi-password">Senha do Wi-Fi</label><input id="wifi-password" name="password" type="password" autocomplete="new-password" placeholder="Digite a senha da rede" minlength="1" required><span class="field-help">Demonstração local: a senha não é enviada nem salva.</span></div>
+       <div class="form-actions"><span class="field-help">Etapa 1 de 3</span><button class="btn primary" type="submit">Continuar <span aria-hidden="true">→</span></button></div>
+      </form>
+      <div id="wifi-step-2" hidden>
+       <div class="notice"><span class="notice-icon">◉</span><span>Configuração simulada para <strong id="selected-network"></strong>. Para conexão real, a central precisa estar em modo de configuração e ter um serviço local autenticado.</span></div>
+       <div class="step-result" id="wifi-result" role="status"></div>
+       <div class="form-actions"><button class="btn ghost" id="wifi-back" type="button">Voltar</button><button class="btn primary" id="wifi-test" type="button">Testar conexão</button></div>
+      </div>
+      <div class="notice"><span class="notice-icon">ⓘ</span><span>Não compartilhe credenciais com páginas desconhecidas. Em produção, use um canal local autenticado e nunca registre senhas em logs.</span></div>
+     </section>
+     <aside class="card side-panel">
+      <h3>Como a configuração funciona</h3><p>Escolha uma forma segura de colocar sua central em modo de pareamento.</p>
+      <div class="connection-method"><span class="method-icon">⌁</span><div><strong>Rede temporária ZAYA-Setup</strong><p>A central cria uma rede local protegida para receber a configuração.</p></div></div>
+      <div class="connection-method"><span class="method-icon">◉</span><div><strong>Bluetooth LE</strong><p>Requer suporte do dispositivo, navegador compatível e serviço GATT definido pelo fabricante.</p></div></div>
+      <div class="connection-method"><span class="method-icon">⌂</span><div><strong>Vincular à sua conta</strong><p>Associe a central usando um código de pareamento de uso único.</p></div></div>
+      <div class="demo-alert">Interface demonstrativa: ainda não transmite dados para um robô ou rede Wi-Fi.</div>
+     </aside>
+    </div>
+
+    <div class="section-head" style="margin-top:34px"><h2>Adicionar aparelhos inteligentes</h2><span class="status"><i class="dot" style="background:var(--warning);box-shadow:none"></i> Descoberta simulada</span></div>
+    <div class="card panel">
+     <div class="scan-box"><div><strong>Buscar dispositivos e TVs</strong><p>Filtre os aparelhos de demonstração por nome ou categoria.</p></div><div class="scan-state" id="scan-state"><i class="spinner"></i> Buscando...</div><button class="btn primary" id="scan-button" type="button">⌕ Buscar dispositivos</button></div>
+     <div class="device-tools">
+      <label class="searchbox"><span aria-hidden="true">⌕</span><input id="device-search" type="search" placeholder="Buscar marca, aparelho ou ambiente..." aria-label="Buscar aparelhos"></label>
+      <select class="filter-select" id="device-filter" aria-label="Filtrar por categoria"><option value="all">Todas as categorias</option><option value="tv">TVs</option><option value="light">Iluminação</option><option value="plug">Tomadas</option><option value="switch">Interruptores</option><option value="sensor">Sensores</option><option value="camera">Câmeras</option><option value="lock">Fechaduras</option><option value="cleaner">Aspiradores</option></select>
+     </div>
+     <div class="results-head"><h2>Compatíveis para adicionar</h2><span id="results-count">6 aparelhos · catálogo de exemplo</span></div>
+     <div class="grid discover-grid" id="discover-grid">
+      <article class="card discover-card" data-category="tv" data-search="samsung smart tv televisão sala"><span class="device-symbol">▣</span><div class="discover-info"><strong>Samsung Smart TV</strong><span>TV · SmartThings / rede local</span></div><button class="btn small add-device" data-device="Samsung Smart TV">＋</button></article>
+      <article class="card discover-card" data-category="tv" data-search="tcl google tv televisão quarto"><span class="device-symbol">▣</span><div class="discover-info"><strong>TCL Google TV</strong><span>TV · Google TV / integração autorizada</span></div><button class="btn small add-device" data-device="TCL Google TV">＋</button></article>
+      <article class="card discover-card" data-category="tv" data-search="lg webos televisão sala"><span class="device-symbol">▣</span><div class="discover-info"><strong>LG webOS TV</strong><span>TV · webOS / integração autorizada</span></div><button class="btn small add-device" data-device="LG webOS TV">＋</button></article>
+      <article class="card discover-card" data-category="light" data-search="philips hue lâmpada iluminação sala"><span class="device-symbol">◉</span><div class="discover-info"><strong>Philips Hue Bridge</strong><span>Iluminação · integração autorizada</span></div><button class="btn small add-device" data-device="Philips Hue Bridge">＋</button></article>
+      <article class="card discover-card" data-category="plug" data-search="tomada positivo smart tomada quarto"><span class="device-symbol">⏻</span><div class="discover-info"><strong>Tomada Positivo Casa Inteligente</strong><span>Tomada · integração autorizada</span></div><button class="btn small add-device" data-device="Tomada Positivo">＋</button></article>
+      <article class="card discover-card" data-category="cleaner" data-search="roborock aspirador robô limpeza sala"><span class="device-symbol">◎</span><div class="discover-info"><strong>Robô aspirador</strong><span>Limpeza · integração autorizada</span></div><button class="btn small add-device" data-device="Robô aspirador">＋</button></article>
+      <article class="card discover-card" data-category="switch" data-search="sonoff interruptor smart switch"><span class="device-symbol">◌</span><div class="discover-info"><strong>Interruptor Sonoff</strong><span>Interruptor · integração autorizada</span></div><button class="btn small add-device" data-device="Interruptor Sonoff">＋</button></article>
+      <article class="card discover-card" data-category="camera" data-search="camera seguranca smartthings"><span class="device-symbol">◉</span><div class="discover-info"><strong>Câmera de segurança</strong><span>Câmera · integração autorizada</span></div><button class="btn small add-device" data-device="Câmera de segurança">＋</button></article>
+      <article class="card discover-card" data-category="lock" data-search="fechadura inteligente smart lock"><span class="device-symbol">▣</span><div class="discover-info"><strong>Fechadura inteligente</strong><span>Fechadura · integração autorizada</span></div><button class="btn small add-device" data-device="Fechadura inteligente">＋</button></article>
+      <article class="card discover-card" data-category="sensor" data-search="sensor movimento porta janela"><span class="device-symbol">⌁</span><div class="discover-info"><strong>Sensor de movimento</strong><span>Sensor · Matter / hub compatível</span></div><button class="btn small add-device" data-device="Sensor de movimento">＋</button></article>
+      <div class="empty-state" id="empty-results" hidden>Nenhum aparelho corresponde à busca. Tente outro nome ou categoria.</div>
+     </div>
+     <div class="notice"><span class="notice-icon">ⓘ</span><span>Descoberta real depende da central ZAYA, da rede local e das APIs oficiais de cada fabricante. Esta busca filtra apenas exemplos desta tela; não varre sua rede.</span></div>
+    </div>
+    <div class="section-head" style="margin-top:30px"><h2>Controle de TV</h2><span class="status"><i class="dot" style="background:var(--warning);box-shadow:none"></i> Comandos de demonstração</span></div>
+    <section class="card panel" aria-label="Controle remoto de televisão">
+     <div class="device-tools"><label class="field" style="margin:0;min-width:220px"><span class="field-help">Televisão selecionada</span><select id="tv-select" aria-label="Selecionar televisão"><option>Samsung Smart TV · Sala</option><option>TCL Google TV · Quarto</option><option>LG webOS TV · Sala</option></select></label><div class="device-info"><strong>Controles compatíveis</strong><div class="field-help">Ações disponíveis variam conforme o modelo e a integração.</div></div></div>
+     <div class="device-tools"><button class="btn tv-command" data-command="Ligar TV" type="button">⏻ Ligar</button><button class="btn tv-command" data-command="Desligar TV" type="button">Desligar</button><button class="btn tv-command" data-command="Diminuir volume" type="button">− Volume</button><button class="btn tv-command" data-command="Aumentar volume" type="button">＋ Volume</button><button class="btn tv-command" data-command="Canal anterior" type="button">− Canal</button><button class="btn tv-command" data-command="Próximo canal" type="button">＋ Canal</button></div>
+     <div class="device-tools"><label class="field" style="margin:0;min-width:200px"><span class="field-help">Entrada</span><select id="tv-input" aria-label="Entrada da TV"><option>HDMI 1</option><option>HDMI 2</option><option>HDMI 3</option><option>TV ao vivo</option></select></label><button class="btn tv-command" data-command="Alterar entrada" type="button">Selecionar entrada</button><span class="field-help">Abrir app:</span><button class="btn small tv-command" data-command="Abrir Netflix" type="button">Netflix</button><button class="btn small tv-command" data-command="Abrir YouTube" type="button">YouTube</button><button class="btn small tv-command" data-command="Abrir Spotify" type="button">Spotify</button></div>
+     <div class="notice"><span class="notice-icon">ⓘ</span><span>Botões apenas ilustrativos. Controle real exige API do fabricante, integração autorizada, Matter/hub ou emissor IR compatível. ADB e APIs locais nunca são ativados sem consentimento explícito.</span></div>
+    </section>
+   </section>
+
+   <section class="page" id="page-routines" aria-labelledby="routines-title">
+    <div class="page-heading"><div><div class="eyebrow">AUTOMAÇÕES</div><h1 id="routines-title">Rotinas</h1><p class="subhead">Combine ações e escolha quando sua casa deve executá-las.</p></div><button class="btn primary" id="new-routine">＋ Criar rotina</button></div>
+    <div class="grid routine-builder">
+     <section class="card routine-editor"><h2>Suas rotinas</h2><p>Execute uma rotina de demonstração ou personalize uma nova.</p>
+      <div id="routine-list">
+       <div class="routine-sample"><span class="routine-icon">☀</span><div><strong>Bom dia</strong><span>Todos os dias · 07:00</span></div><button class="btn small routine-run">Executar</button></div>
+       <div class="routine-sample"><span class="routine-icon">♬</span><div><strong>Hora do filme</strong><span>Escurecer luzes · ligar TV</span></div><button class="btn small routine-run">Executar</button></div>
+       <div class="routine-sample"><span class="routine-icon">☾</span><div><strong>Boa noite</strong><span>Desligar aparelhos selecionados</span></div><button class="btn small routine-run">Executar</button></div>
+      </div>
+     </section>
+     <section class="card routine-editor"><h2>Nova rotina</h2><p>Defina uma frase para iniciar ações nos aparelhos conectados.</p>
+      <div class="field"><label for="routine-name">Nome da rotina</label><input id="routine-name" placeholder="Ex.: Hora do filme"></div>
+      <div class="field"><label for="routine-trigger">Frase de ativação</label><input id="routine-trigger" placeholder="Ex.: Zaya, hora do filme"></div>
+      <div class="field"><label for="routine-action">Ação de demonstração</label><select id="routine-action"><option>Ligar TV e suavizar iluminação</option><option>Acender luzes da sala</option><option>Desligar aparelhos selecionados</option></select></div>
+      <button class="btn primary" id="save-routine" type="button">Salvar rotina</button>
+      <div class="notice"><span class="notice-icon">ⓘ</span><span>Em produção, valide cada ação e peça confirmação antes de controlar fechaduras ou outros dispositivos sensíveis.</span></div>
+     </section>
+    </div>
+   </section>
+
+   <section class="page" id="page-settings" aria-labelledby="settings-title">
+    <div class="page-heading"><div><div class="eyebrow">PREFERÊNCIAS</div><h1 id="settings-title">Configurações</h1><p class="subhead">Personalize a experiência de voz e a sua casa.</p></div></div>
+    <section class="card setting-card"><h2>Voz e ativação</h2><p>Preferências de demonstração. O processamento de voz requer integração no dispositivo.</p>
+     <div class="setting-row"><div><strong>Palavra de ativação</strong><span>Wake word reconhecida pelo dispositivo</span></div><select aria-label="Palavra de ativação"><option>Zaya</option></select></div>
+     <div class="setting-row"><div><strong>Sensibilidade</strong><span>Resposta a chamadas próximas</span></div><input type="range" min="1" max="5" value="3" aria-label="Sensibilidade da palavra de ativação"></div>
+     <div class="setting-row"><div><strong>Volume da resposta</strong><span>Nível de voz da central</span></div><input type="range" min="0" max="100" value="65" aria-label="Volume da resposta"></div>
+    </section>
+    <section class="card setting-card"><h2>Habilidades e serviços</h2><p>Conecte serviços compatíveis por autorização segura. Integrações abaixo são exemplos.</p>
+     <div class="setting-row"><div><strong>Samsung SmartThings</strong><span>TVs e eletrodomésticos compatíveis</span></div><button class="btn small provider-connect" data-provider="SmartThings">Conectar</button></div>
+     <div class="setting-row"><div><strong>Philips Hue · Tuya · Sonoff</strong><span>Iluminação, tomadas e interruptores</span></div><button class="btn small provider-connect" data-provider="Philips Hue / Tuya / Sonoff">Conectar</button></div>
+     <div class="setting-row"><div><strong>Home Assistant · Matter</strong><span>Hub local e dispositivos compatíveis</span></div><button class="btn small provider-connect" data-provider="Home Assistant / Matter">Conectar</button></div>
+     <div class="setting-row"><div><strong>Spotify · Deezer · YouTube Music</strong><span>Serviços de música</span></div><button class="btn small provider-connect" data-provider="serviços de música">Conectar</button></div>
+    </section>
+    <section class="card setting-card"><h2>Conta e privacidade</h2><p>Controles recomendados para futuras integrações de conta.</p>
+     <div class="setting-row"><div><strong>Central vinculada</strong><span>Nenhuma central real conectada nesta demonstração</span></div><button class="btn small" data-nav="devices">Configurar</button></div>
+     <div class="setting-row"><div><strong>Dados e permissões</strong><span>Use OAuth para autorizar serviços de terceiros sem guardar senhas.</span></div><span class="demo-pill">DEMO</span></div>
+    </section>
+   </section>
+   <footer>© 2026 ZAYA Casa · Interface demonstrativa para casa inteligente</footer>
+  </main>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const pages = ["dashboard", "devices", "routines", "settings"];
+const pageNames = {dashboard:"Visão geral",devices:"Dispositivos",routines:"Rotinas",settings:"Configurações"};
+const toast = document.getElementById("toast");
+let toastTimer;
+function notify(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+}
+function navigate(page) {
+  if (!pages.includes(page)) return;
+  document.querySelectorAll(".page").forEach(section => section.classList.toggle("active", section.id === `page-${page}`));
+  document.querySelectorAll(".nav [data-nav]").forEach(button => button.classList.toggle("active", button.dataset.nav === page));
+  document.getElementById("current-page").textContent = pageNames[page];
+  if (location.hash !== `#${page}`) history.replaceState(null, "", `#${page}`);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-nav]").forEach(button => button.addEventListener("click", event => {
+  event.preventDefault();
+  navigate(button.dataset.nav);
+}));
+const initialPage = location.hash.slice(1);
+if (pages.includes(initialPage)) navigate(initialPage);
+
+document.querySelectorAll(".toggle").forEach(toggle => toggle.addEventListener("click", () => {
+  const isOn = toggle.getAttribute("aria-checked") === "true";
+  toggle.setAttribute("aria-checked", String(!isOn));
+  const status = toggle.closest(".device-card").querySelector(".status");
+  status.classList.toggle("off", isOn);
+  status.innerHTML = `<i class="dot"></i>${isOn ? "Desligada" : "Ligada"}`;
+  updateDeviceCount();
+  notify(`${toggle.getAttribute("aria-label")}: ${isOn ? "desligado" : "ligado"} (demonstração).`);
+}));
+function updateDeviceCount() {
+  const cards = [...document.querySelectorAll("#home-devices .device-card")];
+  const online = cards.filter(card => card.querySelector(".toggle").getAttribute("aria-checked") === "true").length;
+  document.getElementById("online-count").textContent = online;
+  document.getElementById("device-count-note").textContent = `em ${cards.length} aparelhos cadastrados`;
+}
+function runRoutine(button) {
+  const name = button.closest(".routine-row,.routine-sample").querySelector("strong").textContent;
+  notify(`Rotina “${name}” executada na demonstração.`);
+}
+document.querySelectorAll(".routine-run").forEach(button => button.addEventListener("click", () => runRoutine(button)));
+
+const wifiForm = document.getElementById("wifi-form");
+const wifiStepTwo = document.getElementById("wifi-step-2");
+const wifiResult = document.getElementById("wifi-result");
+const wifiTestButton = document.getElementById("wifi-test");
+let wifiTested = false;
+wifiForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!wifiForm.reportValidity()) return;
+  document.getElementById("selected-network").textContent = document.getElementById("network").value;
+  wifiForm.hidden = true;
+  wifiStepTwo.hidden = false;
+  document.getElementById("step-label-1").classList.remove("current");
+  document.getElementById("step-label-1").classList.add("done");
+  document.getElementById("step-label-2").classList.add("current");
+  document.getElementById("wifi-password").value = "";
+});
+document.getElementById("wifi-back").addEventListener("click", () => {
+  wifiStepTwo.hidden = true;
+  wifiForm.hidden = false;
+  wifiResult.classList.remove("show");
+  wifiTested = false;
+  wifiTestButton.textContent = "Testar conexão";
+  document.getElementById("step-label-1").classList.add("current");
+  document.getElementById("step-label-1").classList.remove("done");
+  document.getElementById("step-label-2").classList.remove("current");
+  document.getElementById("step-label-2").classList.remove("done");
+  document.getElementById("step-label-3").classList.remove("current");
+});
+wifiTestButton.addEventListener("click", () => {
+  if (wifiTested) {
+    notify("Etapas de configuração demonstradas. Conecte uma central ZAYA para parear de verdade.");
+    document.getElementById("wifi-back").click();
+    return;
+  }
+  wifiTested = true;
+  wifiResult.textContent = `Teste visual concluído para “${document.getElementById("device-name").value}”. Nenhuma conexão real foi realizada.`;
+  wifiResult.classList.add("show");
+  document.getElementById("step-label-2").classList.remove("current");
+  document.getElementById("step-label-2").classList.add("done");
+  document.getElementById("step-label-3").classList.add("current");
+  wifiTestButton.textContent = "Concluir demonstração";
+});
+
+const searchInput = document.getElementById("device-search");
+const categoryFilter = document.getElementById("device-filter");
+const discoverCards = [...document.querySelectorAll(".discover-card")];
+function filterDevices() {
+  const query = searchInput.value.trim().toLocaleLowerCase("pt-BR");
+  const category = categoryFilter.value;
+  let visible = 0;
+  discoverCards.forEach(card => {
+    const matchesText = card.dataset.search.includes(query);
+    const matchesCategory = category === "all" || card.dataset.category === category;
+    card.hidden = !(matchesText && matchesCategory);
+    if (!card.hidden) visible++;
+  });
+  document.getElementById("empty-results").hidden = visible !== 0;
+  document.getElementById("results-count").textContent = `${visible} ${visible === 1 ? "aparelho" : "aparelhos"} · catálogo de exemplo`;
+}
+searchInput.addEventListener("input", filterDevices);
+categoryFilter.addEventListener("change", filterDevices);
+filterDevices();
+document.getElementById("scan-button").addEventListener("click", () => {
+  const scanState = document.getElementById("scan-state");
+  const button = document.getElementById("scan-button");
+  button.disabled = true;
+  scanState.classList.add("show");
+  setTimeout(() => {
+    scanState.classList.remove("show");
+    button.disabled = false;
+    notify("Busca de demonstração concluída. Estes exemplos não vieram da sua rede.");
+  }, 1100);
+});
+const deviceMeta = {
+  tv:{icon:"▣", category:"Televisão", provider:"TV inteligente"},
+  light:{icon:"◉", category:"Iluminação", provider:"Luz inteligente"},
+  plug:{icon:"⏻", category:"Tomada", provider:"Tomada inteligente"},
+  switch:{icon:"◌", category:"Interruptor", provider:"Interruptor inteligente"},
+  sensor:{icon:"⌁", category:"Sensor", provider:"Sensor inteligente"},
+  camera:{icon:"◉", category:"Câmera", provider:"Câmera inteligente"},
+  lock:{icon:"▣", category:"Fechadura", provider:"Fechadura inteligente"},
+  cleaner:{icon:"◎", category:"Aspirador", provider:"Robô aspirador"}
+};
+function addDemoDevice(name, category) {
+  if ([...document.querySelectorAll("#home-devices .device-card h3")].some(title => title.textContent === name)) return false;
+  const meta = deviceMeta[category];
+  const card = document.createElement("article");
+  card.className = "card device-card";
+  card.dataset.name = name;
+  card.innerHTML = `<div class="device-card-top"><span class="device-symbol">${meta.icon}</span><span class="status off"><i class="dot"></i>Desligado</span></div><h3></h3><p></p><div class="device-actions"><span class="room-tag">Casa</span><button class="toggle" role="switch" aria-checked="false"></button></div>`;
+  card.querySelector("h3").textContent = name;
+  card.querySelector("p").textContent = `${meta.provider} · ${meta.category}`;
+  const toggle = card.querySelector(".toggle");
+  toggle.setAttribute("aria-label", name);
+  toggle.addEventListener("click", () => {
+    const isOn = toggle.getAttribute("aria-checked") === "true";
+    toggle.setAttribute("aria-checked", String(!isOn));
+    const status = card.querySelector(".status");
+    status.classList.toggle("off", isOn);
+    status.innerHTML = `<i class="dot"></i>${isOn ? "Desligado" : "Ligado"}`;
+    updateDeviceCount();
+    notify(`${name}: ${isOn ? "desligado" : "ligado"} (demonstração).`);
+  });
+  document.getElementById("home-devices").append(card);
+  updateDeviceCount();
+  return true;
+}
+document.querySelectorAll(".add-device").forEach(button => button.addEventListener("click", () => {
+  const name = button.dataset.device;
+  button.textContent = "✓";
+  button.disabled = true;
+  button.setAttribute("aria-label", `${name} adicionado na demonstração`);
+  const category = button.closest(".discover-card").dataset.category;
+  addDemoDevice(name, category);
+  notify(`${name} adicionado à lista de demonstração; sem conexão real.`);
+}));
+document.getElementById("save-routine").addEventListener("click", () => {
+  const name = document.getElementById("routine-name").value.trim();
+  const trigger = document.getElementById("routine-trigger").value.trim();
+  if (!name || !trigger) {
+    notify("Preencha o nome e a frase de ativação da rotina.");
+    return;
+  }
+  const routine = document.createElement("div");
+  routine.className = "routine-sample";
+  const icon = document.createElement("span");
+  icon.className = "routine-icon";
+  icon.textContent = "✦";
+  const details = document.createElement("div");
+  const title = document.createElement("strong");
+  title.textContent = name;
+  const description = document.createElement("span");
+  description.textContent = trigger;
+  details.append(title, description);
+  const runButton = document.createElement("button");
+  runButton.className = "btn small routine-run";
+  runButton.type = "button";
+  runButton.textContent = "Executar";
+  runButton.addEventListener("click", () => runRoutine(runButton));
+  routine.append(icon, details, runButton);
+  document.getElementById("routine-list").append(routine);
+  document.getElementById("routine-name").value = "";
+  document.getElementById("routine-trigger").value = "";
+  notify(`Rotina “${name}” salva apenas nesta demonstração.`);
+});
+document.getElementById("new-routine").addEventListener("click", () => {
+  document.getElementById("routine-name").focus();
+});
+document.querySelectorAll(".tv-command").forEach(button => button.addEventListener("click", () => {
+  const tv = document.getElementById("tv-select").value;
+  const command = button.dataset.command === "Alterar entrada"
+    ? `${button.dataset.command}: ${document.getElementById("tv-input").value}`
+    : button.dataset.command;
+  notify(`${command} para ${tv} (demonstração; não enviado à TV).`);
+}));
+document.querySelectorAll(".provider-connect").forEach(button => button.addEventListener("click", () => {
+  notify(`A conexão com ${button.dataset.provider} requer backend e autorização OAuth; indisponível nesta demonstração.`);
+}));
+</script>
+</body>
+</html>

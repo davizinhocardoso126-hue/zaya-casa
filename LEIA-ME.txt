@@ -1,0 +1,26 @@
+ZAYA AI — ARQUIVOS PRONTOS PARA PUBLICAÇÃO
+
+O site já está configurado para usar https://zaya.com.br. Ele inclui uma interface
+demonstrativa de casa inteligente e a logo fornecida em assets/zaya-logo.jpeg.
+
+O escopo, arquitetura, protocolos, APIs sugeridas e limitações estão em
+ESCOPO-TECNICO.md.
+
+Para colocar o site no ar:
+1. Publique o conteúdo desta pasta em uma hospedagem estática, por exemplo, Netlify.
+2. Na hospedagem, adicione zaya.com.br como domínio personalizado e siga as instruções
+   de DNS fornecidas pelo serviço no painel onde o domínio foi registrado.
+3. Ative HTTPS na hospedagem.
+4. Cadastre https://zaya.com.br no Google Search Console e envie
+   https://zaya.com.br/sitemap.xml.
+
+O domínio precisa estar registrado e o DNS configurado para a hospedagem. Esses arquivos,
+sozinhos, não registram o domínio nem publicam o site. A propagação do DNS e a indexação
+podem levar algum tempo.
+
+IMPORTANTE:
+- Busca de dispositivos, configuração Wi-Fi, controles e rotinas são demonstrações locais.
+- Não há conexão real com robô, rede Wi-Fi, TVs, SmartThings ou outros serviços.
+- Integrações reais precisam de backend, central/firmware, credenciais oficiais e testes
+  por fabricante/modelo.
+- Não coloque senhas ou chaves secretas de API no HTML público.
